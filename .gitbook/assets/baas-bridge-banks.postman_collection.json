@@ -1,0 +1,628 @@
+{
+	"info": {
+		"_postman_id": "ddfe8293-0958-4445-8d6a-b68fdb4ec97b",
+		"name": "baas-bridge-banks",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27967939"
+	},
+	"item": [
+		{
+			"name": "accounts",
+			"item": [
+				{
+					"name": "Get wallet info",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baasUrl}}/api/accounts/{{wallet_handle}}",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"{{wallet_handle}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set default signer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"signerHandle\": \"{{signer_handle}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baasUrl}}/api/accounts/:walletHandle/wallets/signers/default",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								":walletHandle",
+								"wallets",
+								"signers",
+								"default"
+							],
+							"variable": [
+								{
+									"key": "walletHandle",
+									"value": "$573156353020"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove default signer",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baasUrl}}/api/accounts/:walletHandle/wallets/signers/default",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								":walletHandle",
+								"wallets",
+								"signers",
+								"default"
+							],
+							"variable": [
+								{
+									"key": "walletHandle",
+									"value": "$573156353020"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove signer from wallet",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baasUrl}}/api/accounts/:walletHandle/wallets/signers/:signerHandle",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								":walletHandle",
+								"wallets",
+								"signers",
+								":signerHandle"
+							],
+							"variable": [
+								{
+									"key": "walletHandle",
+									"value": "$573156353020"
+								},
+								{
+									"key": "signerHandle",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "transfers",
+			"item": [
+				{
+					"name": "create transfer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"CUS\", function () {",
+									"    const transfer = pm.response.json();",
+									"    pm.globals.set(\"CUS\", transfer.labels.tx_ref);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"source\": \"{{signer_handle}}\",\n    \"target\": \"$573010071856\",\n    \"symbol\": \"$tin\",\n    \"amount\": \"0.01\",\n    \"labels\": {\n        \"type\": \"SEND\",\n        \"description\": \"Send {{$randomUUID}}\",\n        \"domain\": \"tin\",\n        \"deviceFingerPrint\": {\n            \"city\": \"Bogota\",\n            \"hash\": \"26fff5af6441f8e15a71e8d62c361714484b1b308c99e8eb68ca85e2a7e0dc58\",\n            \"model\": \"Huawei Mate 20 Pro\",\n            \"country\": \"Colombia\",\n            \"operator\": \"Bharti Airtel Limited\",\n            \"SIMCardId\": \"8991101200003204510\",\n            \"ipAddress\": \"2001:0db8:85a3:0000:0000:8a2e:0370:7334\",\n            \"mobileDevice\": \"990000862471854\"\n        },\n        \"transactionPurpose\": \"TRANSFER\",\n        \"numberOfTransactions\": \"1\",\n        \"sourceChannel\": \"APP\",\n        \"tx_id\": \"{{$randomBankAccount}}\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baasUrl}}/transfiya/v2/transfers",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"transfiya",
+								"v2",
+								"transfers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get transfer",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baasUrl}}/transfiya/v2/transfers/xoBvmXBUdR7tr00Y6",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"transfiya",
+								"v2",
+								"transfers",
+								"xoBvmXBUdR7tr00Y6"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all transfers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baasUrl}}/api/accounts/:walletHandle/transfers?pagenum=0&pagesize=20&status=PENDING&signerHandle={{signer_handle}}",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								":walletHandle",
+								"transfers"
+							],
+							"query": [
+								{
+									"key": "pagenum",
+									"value": "0"
+								},
+								{
+									"key": "pagesize",
+									"value": "20"
+								},
+								{
+									"key": "status",
+									"value": "PENDING"
+								},
+								{
+									"key": "signerHandle",
+									"value": "{{signer_handle}}"
+								}
+							],
+							"variable": [
+								{
+									"key": "walletHandle",
+									"value": "{{wallet_handle}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Accept transfer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"signerHandle\": \"<signer_to_accept>\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baasUrl}}/api/accounts/:walletHandle/transfers/:transferId/accept",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								":walletHandle",
+								"transfers",
+								":transferId",
+								"accept"
+							],
+							"variable": [
+								{
+									"key": "walletHandle",
+									"value": "{{wallet_handle}}"
+								},
+								{
+									"key": "transferId",
+									"value": "{{signer_handle}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reject transfer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baasUrl}}/api/accounts/:walletHandle/transfers/:transferId/reject",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								":walletHandle",
+								"transfers",
+								":transferId",
+								"reject"
+							],
+							"variable": [
+								{
+									"key": "walletHandle",
+									"value": "{{wallet_handle}}"
+								},
+								{
+									"key": "transferId",
+									"value": "{{signer_handle}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"ACCESS_TOKEN\", function () {",
+									"    const token = pm.response.json();",
+									"    pm.globals.set(\"ACCESS_TOKEN\", token.access_token);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baasUrl}}/login",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "clients",
+			"item": [
+				{
+					"name": "onboard user",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"document\": \"9013980694\",\n    \"account\": \"291003695\",\n    \"documentType\": \"N\",\n    \"accountType\": \"PERSON\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baasUrl}}/api/bridge/v2/onboard",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"bridge",
+								"v2",
+								"onboard"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "users",
+			"item": [
+				{
+					"name": "create user",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"arnold@minka.io\",\n    \"name\": \"Arnold\",\n    \"password\": \"admin\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baasUrl}}/api/users",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baasUrl}}/api/users",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "actions",
+			"item": [
+				{
+					"name": "get actions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{apikey}}"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{ACCESS_TOKEN}}"
+							}
+						],
+						"url": {
+							"raw": "{{baasUrl}}/api/bridge/v2/actions?from=2022-10-09&to=2023-10-18&pagenum=1&pagesize=50",
+							"host": [
+								"{{baasUrl}}"
+							],
+							"path": [
+								"api",
+								"bridge",
+								"v2",
+								"actions"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "2022-10-09"
+								},
+								{
+									"key": "to",
+									"value": "2023-10-18"
+								},
+								{
+									"key": "pagenum",
+									"value": "1"
+								},
+								{
+									"key": "pagesize",
+									"value": "50"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

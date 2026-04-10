@@ -1,0 +1,1929 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/login": {
+      "post": {
+        "operationId": "login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "User login data",
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserLoginDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Auth"]
+      }
+    },
+    "/transfiya/oauth/token": {
+      "post": {
+        "operationId": "getAccessToken",
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "description": "OAuth data",
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/OAuthLoginDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Auth"],
+        "security": [{ "OAuthBasic": [] }]
+      }
+    },
+    "/_health/readiness": {
+      "get": {
+        "operationId": "readiness",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The Health Check is successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" },
+                    "info": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {},
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Health Check is not successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "error" },
+                    "info": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": { "status": "up" },
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Health"]
+      }
+    },
+    "/_health/liveness": {
+      "get": {
+        "operationId": "liveness",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The Health Check is successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" },
+                    "info": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {},
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Health Check is not successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "error" },
+                    "info": {
+                      "type": "object",
+                      "example": { "database": { "status": "up" } },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": { "status": "up" },
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect"
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": { "status": { "type": "string" } },
+                        "additionalProperties": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Health"]
+      }
+    },
+    "/jetproxy": {
+      "post": {
+        "operationId": "proxyRequest",
+        "summary": "",
+        "description": "Proxy JetAdmin request to Minka API",
+        "parameters": [],
+        "responses": {
+          "201": { "description": "" },
+          "202": { "description": "" },
+          "204": { "description": "" },
+          "401": { "description": "" },
+          "403": { "description": "" },
+          "404": { "description": "" }
+        },
+        "tags": ["JetProxy"]
+      },
+      "options": {
+        "operationId": "getOptions",
+        "parameters": [],
+        "responses": { "204": { "description": "" } },
+        "tags": ["JetProxy"]
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "operationId": "get",
+        "summary": "",
+        "description": "Retrieves a user",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["User"],
+        "security": [{ "bearer": [] }]
+      },
+      "delete": {
+        "operationId": "delete",
+        "summary": "",
+        "description": "Deletes a user",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["User"],
+        "security": [{ "bearer": [] }]
+      }
+    },
+    "/api/users": {
+      "post": {
+        "operationId": "post",
+        "summary": "",
+        "description": "Creates a user",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserCreateRequest" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["User"],
+        "security": [{ "bearer": [] }]
+      },
+      "get": {
+        "operationId": "query",
+        "summary": "",
+        "description": "Queries users",
+        "parameters": [
+          {
+            "name": "pageNum",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "email",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully received model list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PageDto" },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/UserResponse"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": ["User"],
+        "security": [{ "bearer": [] }]
+      }
+    },
+    "/api/businesses/{id}": {
+      "get": {
+        "operationId": "get",
+        "summary": "",
+        "description": "Retrieves a business",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Business"],
+        "security": [{ "apiTokenAuthBusiness": [] }]
+      },
+      "put": {
+        "operationId": "put",
+        "summary": "",
+        "description": "Updates a business",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "number" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BusinessUpdateRequest" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Business"],
+        "security": [{ "apiTokenAuthBusiness": [] }]
+      },
+      "delete": {
+        "operationId": "delete",
+        "summary": "",
+        "description": "Deletes a business",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Business"],
+        "security": [{ "apiTokenAuthBusiness": [] }]
+      }
+    },
+    "/api/businesses": {
+      "post": {
+        "operationId": "post",
+        "summary": "",
+        "description": "Creates a business",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BusinessCreateRequest" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Business"],
+        "security": [{ "apiTokenAuthBusiness": [] }]
+      },
+      "get": {
+        "operationId": "query",
+        "summary": "",
+        "description": "Queries businesses",
+        "parameters": [
+          {
+            "name": "pageNum",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "handle",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "wallet",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "signer",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully received model list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PageDto" },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/BusinessResponse"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Business"],
+        "security": [{ "apiTokenAuthBusiness": [] }]
+      }
+    },
+    "/api/webhooks/{id}": {
+      "get": {
+        "operationId": "get",
+        "summary": "",
+        "description": "Retrieve a webhook by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Webhook"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      },
+      "put": {
+        "operationId": "put",
+        "summary": "",
+        "description": "Update a webhook",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "number" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/WebhookUpdateRequest" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Webhook"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      },
+      "delete": {
+        "operationId": "delete",
+        "summary": "",
+        "description": "Delete a webhook",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Webhook"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/webhooks": {
+      "post": {
+        "operationId": "post",
+        "summary": "",
+        "description": "Create a webhook",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/WebhookCreateRequest" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Webhook"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      },
+      "get": {
+        "operationId": "query",
+        "summary": "",
+        "description": "Queries webhooks",
+        "parameters": [
+          {
+            "name": "pageNum",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": { "minimum": 1, "default": 1, "type": "number" }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "businessId",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "businessHandle",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "wallet",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "webhookUrl",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully received model list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PageDto" },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/WebhookResponse"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Webhook"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/messages": {
+      "post": {
+        "operationId": "postMessage",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/WebhookPostRequest" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Message"],
+        "security": [{ "apiKeyAuth": [] }]
+      }
+    },
+    "/transfiya/v2/transfers": {
+      "post": {
+        "operationId": "createTransfer",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateTransferRequest" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Transfiya"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      },
+      "get": {
+        "operationId": "getTransferByExternalId",
+        "parameters": [
+          {
+            "name": "labels.tx_id",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Transfiya"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/transfiya/v2/transfers/{transferId}": {
+      "get": {
+        "operationId": "getTransfer",
+        "parameters": [
+          {
+            "name": "transferId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Transfiya"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/transfiya/v2/historic-transfers/{transferId}": {
+      "get": {
+        "operationId": "getHistoricTransfer",
+        "parameters": [
+          {
+            "name": "transferId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Transfiya"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/transfiya/v2/actions": {
+      "get": {
+        "operationId": "getActionsByExternalId",
+        "parameters": [
+          {
+            "name": "labels.tx_ref",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Transfiya"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/transfiya/v1/signer/lookup": {
+      "post": {
+        "operationId": "signerLookup",
+        "parameters": [],
+        "responses": { "201": { "description": "" } },
+        "tags": ["Transfiya"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/transfiya/v1/wallet/{walletHandle}/signers": {
+      "get": {
+        "operationId": "getSignersForAWallet",
+        "parameters": [
+          {
+            "name": "walletHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Transfiya"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/accounts/{walletHandle}": {
+      "get": {
+        "operationId": "getAccountDetails",
+        "parameters": [
+          {
+            "name": "walletHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Account"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/accounts/lookup": {
+      "post": {
+        "operationId": "lookupAccount",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountLookupRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccountLookupResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Account"],
+        "security": [{ "apiKeyAuth": [] }]
+      }
+    },
+    "/api/accounts/{walletHandle}/wallets/signers/default": {
+      "post": {
+        "operationId": "setDefaultSigner",
+        "parameters": [
+          {
+            "name": "walletHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetDefaultSignerRequest"
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Account"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      },
+      "delete": {
+        "operationId": "removeDefaultSigner",
+        "parameters": [
+          {
+            "name": "walletHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Account"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/accounts/{walletHandle}/wallets/signers/{signerHandle}": {
+      "delete": {
+        "operationId": "removeSigner",
+        "parameters": [
+          {
+            "name": "walletHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "signerHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Account"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/accounts/{walletOrSignerHandle}/transfers/{transferId}/reject": {
+      "post": {
+        "operationId": "rejectTransfer",
+        "parameters": [
+          {
+            "name": "walletOrSignerHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "transferId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "201": { "description": "" } },
+        "tags": ["Account"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/accounts/{walletOrSignerHandle}/transfers/{transferId}/accept": {
+      "post": {
+        "operationId": "acceptTransfer",
+        "parameters": [
+          {
+            "name": "walletOrSignerHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "transferId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AcceptTransferRequest" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Account"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/accounts/{walletOrSignerHandle}/transfers": {
+      "get": {
+        "operationId": "getTransfers",
+        "summary": "",
+        "parameters": [
+          {
+            "name": "walletOrSignerHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "pagenum",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "pagesize",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "signerHandle",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Account"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/accounts/{walletOrSignerHandle}/historic-transfers": {
+      "get": {
+        "operationId": "getHistoricTransfers",
+        "summary": "",
+        "parameters": [
+          {
+            "name": "walletOrSignerHandle",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "pagenum",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "pagesize",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "signerHandle",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Account"],
+        "security": [{ "apiTokenAuthBusiness": [] }, { "apiKeyAuth": [] }]
+      }
+    },
+    "/api/bridge/v1/debit": {
+      "post": {
+        "operationId": "debit",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DebitRequestDto" }
+            }
+          }
+        },
+        "responses": { "202": { "description": "" } }
+      }
+    },
+    "/api/bridge/v1/credit": {
+      "post": {
+        "operationId": "credit",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreditRequestDto" }
+            }
+          }
+        },
+        "responses": { "202": { "description": "" } }
+      }
+    },
+    "/api/bridge/v1/action": {
+      "post": {
+        "operationId": "action",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ActionRequestDto" }
+            }
+          }
+        },
+        "responses": { "202": { "description": "" } }
+      }
+    },
+    "/api/bridge/v1/status": {
+      "post": {
+        "operationId": "status",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ActionDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } }
+      }
+    },
+    "/api/bridge/v2/actions": {
+      "get": {
+        "operationId": "getActionsByDate",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "pagenum",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "pagesize",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully received model list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PageDto" },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ActionResponse"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bridge/v2/transfers/actions": {
+      "get": {
+        "operationId": "getTransfersActionsByDate",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "pagenum",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "pagesize",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully received model list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PageDto" },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/TransferWithActionsResponse"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bridge/v2/onboard": {
+      "post": {
+        "operationId": "postOnboard",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BridgeOnboardRequest" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } }
+      }
+    },
+    "/api/bridge/v2/onboard/wallets/alias": {
+      "post": {
+        "operationId": "postOnboardAlias",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BridgeAliasRequest" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } }
+      }
+    },
+    "/api/bridge/v2/onboard/wallets": {
+      "post": {
+        "operationId": "postOnboardWallets",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardTransfersCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } }
+      }
+    },
+    "/api/bridge/v2/oauth/token": {
+      "post": {
+        "operationId": "getAccessToken",
+        "parameters": [],
+        "responses": { "201": { "description": "" } }
+      }
+    },
+    "/internal/process-running-actions": {
+      "get": {
+        "operationId": "processRunningActions",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Internal"],
+        "security": [{ "apiKeyAuth": [] }]
+      }
+    },
+    "/internal/trigger-onboard-transfers": {
+      "post": {
+        "operationId": "triggerOnboardTransfers",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardTransfersTriggerRequest"
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Internal"],
+        "security": [{ "apiKeyAuth": [] }]
+      }
+    },
+    "/internal/process-pending-transfers": {
+      "post": {
+        "operationId": "processPendingTransfers",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Internal"],
+        "security": [{ "apiKeyAuth": [] }]
+      }
+    },
+    "/api/anchors/onboard": {
+      "post": {
+        "operationId": "postOnboard",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AnchorOnboardRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AccountResponseDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "apiKeyAuth": [] }]
+      }
+    },
+    "/api/anchors/lookup/{aliasValue}": {
+      "post": {
+        "operationId": "keyLookup",
+        "parameters": [
+          {
+            "name": "aliasValue",
+            "required": true,
+            "in": "path",
+            "description": "The alias value to look up",
+            "example": "3120131847",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/KeyLookupRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SignerResponseDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "apiKeyAuth": [] }]
+      }
+    },
+    "/api/anchors/{signerHandle}": {
+      "put": {
+        "operationId": "updateSigner",
+        "parameters": [
+          {
+            "name": "signerHandle",
+            "required": true,
+            "in": "path",
+            "description": "The signer handle of key to update",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AnchorUpdateRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SignerResponseDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "apiKeyAuth": [] }]
+      }
+    }
+  },
+  "info": {
+    "title": "BaasBridge",
+    "description": "BaasBridge API description",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [
+    { "url": "http://localhost:8116", "description": "BaasBridge Service URL" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiTokenAuthBusiness": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "http://localhost:8116/transfiya/oauth/token",
+            "scopes": {}
+          }
+        }
+      },
+      "apiTokenAuthBridge": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "http://localhost:8116/api/bridge/v2/oauth/token",
+            "scopes": {}
+          }
+        }
+      },
+      "apiKeyAuth": { "type": "apiKey", "in": "header", "name": "x-api-key" },
+      "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" },
+      "OAuthBasic": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Use client_id for username and client_secret for password"
+      }
+    },
+    "schemas": {
+      "UserLoginDto": {
+        "type": "object",
+        "properties": {
+          "username": { "type": "string" },
+          "password": { "type": "string" }
+        },
+        "required": ["username", "password"]
+      },
+      "OAuthLoginDto": {
+        "type": "object",
+        "properties": {
+          "client_id": { "type": "string" },
+          "client_secret": { "type": "string" }
+        },
+        "required": ["client_id", "client_secret"]
+      },
+      "UserCreateRequest": {
+        "type": "object",
+        "properties": { "email": { "type": "string" } },
+        "required": ["email"]
+      },
+      "PageMetaDto": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "number" },
+          "take": { "type": "number" },
+          "itemCount": { "type": "number" },
+          "pageCount": { "type": "number" },
+          "hasPreviousPage": { "type": "boolean" },
+          "hasNextPage": { "type": "boolean" }
+        },
+        "required": [
+          "page",
+          "take",
+          "itemCount",
+          "pageCount",
+          "hasPreviousPage",
+          "hasNextPage"
+        ]
+      },
+      "PageDto": {
+        "type": "object",
+        "properties": {
+          "data": { "type": "array", "items": { "type": "array" } },
+          "meta": { "$ref": "#/components/schemas/PageMetaDto" }
+        },
+        "required": ["data", "meta"]
+      },
+      "BusinessCreateRequest": {
+        "type": "object",
+        "properties": {
+          "handle": { "type": "string" },
+          "wallet": { "type": "string" },
+          "signer": { "type": "string" }
+        },
+        "required": ["handle"]
+      },
+      "BusinessUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "handle": { "type": "string" },
+          "wallet": { "type": "string" },
+          "signer": { "type": "string" }
+        },
+        "required": ["handle"]
+      },
+      "WebhookCreateRequest": {
+        "type": "object",
+        "properties": {
+          "webhookUrl": { "type": "string" },
+          "wallet": { "type": "string" }
+        },
+        "required": ["webhookUrl"]
+      },
+      "WebhookUpdateRequest": {
+        "type": "object",
+        "properties": { "webhookUrl": { "type": "string" } },
+        "required": ["webhookUrl"]
+      },
+      "WebhookPostRequest": {
+        "type": "object",
+        "properties": {
+          "webhookUrl": { "type": "string" },
+          "hashKey": { "type": "string" },
+          "payload": { "type": "object" }
+        },
+        "required": ["webhookUrl", "hashKey", "payload"]
+      },
+      "Labels": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "description": { "type": "string" },
+          "domain": { "type": "string" },
+          "traps": { "type": "string" },
+          "deviceFingerPrint": { "type": "object" },
+          "transactionPurpose": { "type": "string" },
+          "numberOfTransactions": { "type": "string" },
+          "sourceChannel": { "type": "string" },
+          "tx_id": { "type": "string" },
+          "invoiceId": { "type": "string" },
+          "invoiceDetail": { "type": "string" },
+          "contractId": { "type": "string" },
+          "expiresAt": { "type": "string" },
+          "acceptSms": { "type": "string" }
+        },
+        "required": [
+          "type",
+          "domain",
+          "transactionPurpose",
+          "numberOfTransactions",
+          "sourceChannel"
+        ]
+      },
+      "CreateTransferRequest": {
+        "type": "object",
+        "properties": {
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "symbol": { "type": "string" },
+          "amount": { "type": "string" },
+          "labels": { "$ref": "#/components/schemas/Labels" }
+        },
+        "required": ["source", "target", "symbol", "amount", "labels"]
+      },
+      "AccountLookupRequestDto": {
+        "type": "object",
+        "properties": {
+          "accountId": { "type": "number", "example": 2 },
+          "signerHandle": {
+            "type": "string",
+            "example": "wLUMibsmgYESVGtx7xFtNjocRk5iDyNN8s"
+          },
+          "walletHandle": { "type": "string", "example": "$573140021847" },
+          "accountNumber": { "type": "string", "example": "123456789012" }
+        }
+      },
+      "AccountResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number" },
+          "signerHandle": { "type": "string" },
+          "walletHandle": {
+            "type": "string",
+            "description": "Should not exist in new regulatory flows"
+          },
+          "publicKey": { "type": "string" },
+          "accountNumber": { "type": "string" },
+          "created": { "format": "date-time", "type": "string" },
+          "deleted": { "format": "date-time", "type": "string" }
+        },
+        "required": [
+          "id",
+          "signerHandle",
+          "publicKey",
+          "accountNumber",
+          "created"
+        ]
+      },
+      "SignerLabelsResponseDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["PERSON", "BUSINESS", "TROUPE"]
+          },
+          "description": { "type": "string" },
+          "firstName": { "type": "string" },
+          "secondName": { "type": "string" },
+          "lastName": { "type": "string" },
+          "secondLastName": { "type": "string" },
+          "email": { "type": "string" },
+          "mobile": { "type": "string" },
+          "identification": { "type": "string" },
+          "proprietary": {
+            "type": "string",
+            "enum": ["CC", "CE", "PA", "TI", "NUIP", "NIT", "PPT", "PEP"]
+          },
+          "countryOfResidence": { "type": "string" },
+          "sourceChannel": { "type": "string" },
+          "bankAccountNumber": { "type": "string" },
+          "bankAccountType": {
+            "type": "string",
+            "enum": ["SVGS", "CACC", "DBMO", "DORD", "DBMI"]
+          },
+          "bankBicfi": { "type": "string" },
+          "bankName": { "type": "string" },
+          "routerReference": { "type": "string" },
+          "symbols": { "type": "array", "items": { "type": "string" } },
+          "createdBy": { "type": "string" },
+          "assignedTo": { "type": "array", "items": { "type": "string" } },
+          "autoReject": { "type": "boolean" },
+          "targetSpbviCode": { "type": "string" },
+          "consented": { "type": "string" },
+          "bankId": { "type": "string" },
+          "aliasValue": { "type": "string" },
+          "aliasType": {
+            "type": "string",
+            "enum": ["PHONE", "ALPHANUM", "EMAIL", "NRIC", "MERCHANT"]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPENDED_BY_CLIENT",
+              "INACTIVE",
+              "SUSPENDED_BY_PARTICIPANT",
+              "ACTIVE_BY_PARTICIPANT"
+            ]
+          }
+        }
+      },
+      "AccountLookupResponseDto": {
+        "type": "object",
+        "properties": {
+          "account": { "$ref": "#/components/schemas/AccountResponseDto" },
+          "signerLabels": {
+            "$ref": "#/components/schemas/SignerLabelsResponseDto"
+          }
+        },
+        "required": ["account", "signerLabels"]
+      },
+      "SetDefaultSignerRequest": {
+        "type": "object",
+        "properties": { "signerHandle": { "type": "string" } },
+        "required": ["signerHandle"]
+      },
+      "AcceptTransferRequest": {
+        "type": "object",
+        "properties": {
+          "signerHandle": {
+            "type": "string",
+            "description": "Required if wallet is sent for walletOrSignerHandle, not required if signer handle is sent"
+          }
+        }
+      },
+      "DebitRequestDto": { "type": "object", "properties": {} },
+      "CreditRequestDto": { "type": "object", "properties": {} },
+      "ActionRequestDto": { "type": "object", "properties": {} },
+      "ActionDto": { "type": "object", "properties": {} },
+      "BridgeOnboardRequest": {
+        "type": "object",
+        "properties": {
+          "account": { "type": "string" },
+          "document": { "type": "string" },
+          "documentType": { "type": "string" },
+          "phoneNumber": { "type": "string" },
+          "maxAmountOfTransfer": { "type": "number" },
+          "dailySumAmountOfTransfersLimit": { "type": "number" },
+          "dailyCountOfTransfersLimit": { "type": "number" },
+          "pin": { "type": "string" },
+          "accountType": { "type": "string" }
+        }
+      },
+      "BridgeAliasRequest": {
+        "type": "object",
+        "properties": {
+          "accountNumber": { "type": "string" },
+          "walletHandle": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      },
+      "OnboardTransfersCreateRequest": {
+        "type": "object",
+        "properties": {
+          "walletHandles": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["walletHandles"]
+      },
+      "OnboardTransfersTriggerRequest": {
+        "type": "object",
+        "properties": {
+          "limit": { "type": "number" },
+          "amount": { "type": "number" },
+          "delay": { "type": "number" }
+        },
+        "required": ["limit"]
+      },
+      "AnchorOnboardRequest": {
+        "type": "object",
+        "properties": {
+          "bankAccountNumber": {
+            "type": "string",
+            "description": "Max 34 digits",
+            "example": "123456789012"
+          },
+          "bankAccountType": {
+            "type": "string",
+            "enum": ["SVGS", "CACC", "DBMO", "DORD", "DBMI"],
+            "description": "SVGS - Savings accounts, CACC - Current account, DBMO - Low-amount deposits, DORD - Ordinary deposits, DBMI - Inclusive low-amount deposits",
+            "example": "SVGS"
+          },
+          "bankId": {
+            "type": "string",
+            "description": "Max 9 numerical characters. Represents a NIT number of the bank without a verification digit or a code assigned by BanRep.",
+            "example": "1234"
+          },
+          "identification": {
+            "type": "string",
+            "description": "Max 18 alphanumeric characters, special characters not allowed.",
+            "example": "passport_number"
+          },
+          "proprietary": {
+            "type": "string",
+            "enum": ["CC", "CE", "PA", "TI", "NUIP", "NIT", "PPT", "PEP"],
+            "description": "Identification type. CC - Citizenship Card, CE - Foreign ID Card, PA - Passport Number, TI - Identity Card, NUIP - Unique Personal Identification Number, NIT - Tax Identification Number, PPT - Temporary Protection Permit, PEP - Special Stay Permit",
+            "example": "PA"
+          },
+          "mobile": {
+            "type": "string",
+            "description": "Phone number in format 57XXXXXXXXX. May be a different value or format from aliasValue.",
+            "example": "573140021847"
+          },
+          "aliasType": {
+            "type": "string",
+            "enum": ["PHONE", "ALPHANUM", "EMAIL", "NRIC", "MERCHANT"],
+            "description": "PHONE - Phone number, ALPHANUM - Alphanumeric, EMAIL - Email, NRIC - Document number, MERCHANT - Merchent Id",
+            "example": "PHONE"
+          },
+          "aliasValue": {
+            "type": "string",
+            "description": "Case insensitive, stored as uppercase. PHONE - Must start with 3, it has to have 9 digits after this prefix (3012344567). ALPHANUM - Start with the @ symbol. Maximum 20 alphanumeric characters and minimum 5 alphanumeric characters after the @ symbol (@JORGE35). EMAIL - Maximum 92 characters. Has to have a single @ character. Maximum 30 characters before the @ and 61 after (TEST@COMPANY.IO). NRIC - Min 3 Max 18 alphanumeric characters, special characters not allowed. (PR5002499). MERCHANT - Starts with 00, has 10 digits. (0012345678)",
+            "example": "3120131847"
+          },
+          "mergeStrategy": {
+            "type": "string",
+            "description": "Specifies what should the system do in relation to existing signer on TY (if found). \"NEW_SIGNER\" will create a new signer for this user.",
+            "enum": ["NEW_SIGNER"],
+            "example": "NEW_SIGNER",
+            "default": "NEW_SIGNER"
+          },
+          "existingSignerHandle": {
+            "type": "string",
+            "description": "Required if UPDATE_SIGNER is sent as a merge strategy, indicates signer handle of the account that needs to be merged. Can be picked up on account lookup endpoint if not saved",
+            "example": "wVQcDXpDft32bJiNDwf3WpkjjoADwWnXEY"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "1-40 character",
+            "example": "John"
+          },
+          "secondName": {
+            "type": "string",
+            "description": "1-40 character",
+            "example": "J"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "1-40 character",
+            "example": "Does"
+          },
+          "secondLastName": {
+            "type": "string",
+            "description": "1-40 character",
+            "example": "Dodo"
+          },
+          "consented": {
+            "type": "string",
+            "description": "Date time in ISO format in America/Bogota timezone, including offset and milliseconds. Required by regulation",
+            "example": "2025-04-07T14:04:00.299-05:00"
+          },
+          "received": {
+            "type": "string",
+            "description": "Date time in ISO format in America/Bogota timezone, including offset and milliseconds. Required by regulation",
+            "example": "2025-04-07T14:04:00.299-05:00"
+          },
+          "dispatched": {
+            "type": "string",
+            "description": "Date time in ISO format in America/Bogota timezone, including offset and milliseconds. Required by regulation",
+            "example": "2025-04-07T14:04:00.299-05:00"
+          }
+        },
+        "required": [
+          "bankAccountNumber",
+          "bankAccountType",
+          "bankId",
+          "identification",
+          "proprietary",
+          "aliasType",
+          "aliasValue",
+          "existingSignerHandle",
+          "firstName",
+          "lastName",
+          "consented",
+          "received",
+          "dispatched"
+        ]
+      },
+      "KeyLookupRequest": {
+        "type": "object",
+        "properties": {
+          "received": {
+            "type": "string",
+            "description": "Date time in ISO format in America/Bogota timezone, including offset and milliseconds. Required by regulation",
+            "example": "2025-04-07T14:04:00.299-05:00"
+          },
+          "dispatched": {
+            "type": "string",
+            "description": "Date time in ISO format in America/Bogota timezone, including offset and milliseconds. Required by regulation",
+            "example": "2025-04-07T14:04:00.299-05:00"
+          }
+        },
+        "required": ["received", "dispatched"]
+      },
+      "SignerResponseDto": {
+        "type": "object",
+        "properties": {
+          "handle": { "type": "string" },
+          "labels": { "$ref": "#/components/schemas/SignerLabelsResponseDto" }
+        },
+        "required": ["handle", "labels"]
+      },
+      "AnchorUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "mobile": {
+            "type": "string",
+            "description": "Phone number in format 57XXXXXXXXX. May be a different value or format from aliasValue.",
+            "example": "573140021847"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "1-40 character",
+            "example": "John"
+          },
+          "secondName": {
+            "type": "string",
+            "description": "1-40 character",
+            "example": "J"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "1-40 character",
+            "example": "Does"
+          },
+          "secondLastName": {
+            "type": "string",
+            "description": "1-40 character",
+            "example": "Dodo"
+          },
+          "consented": {
+            "type": "string",
+            "description": "Date time in ISO format in America/Bogota timezone, including offset and milliseconds. Required by regulation",
+            "example": "2025-04-07T14:04:00.299-05:00"
+          },
+          "bankAccountNumber": {
+            "type": "string",
+            "description": "Max 34 digits",
+            "example": "123456789012"
+          },
+          "bankAccountType": {
+            "type": "string",
+            "enum": ["SVGS", "CACC", "DBMO", "DORD", "DBMI"],
+            "description": "SVGS - Savings accounts, CACC - Current account, DBMO - Low-amount deposits, DORD - Ordinary deposits, DBMI - Inclusive low-amount deposits",
+            "example": "SVGS"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ACTIVE", "SUSPENDED_BY_CLIENT", "INACTIVE"],
+            "example": "SUSPENDED_BY_CLIENT"
+          }
+        }
+      }
+    }
+  }
+}

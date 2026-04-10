@@ -1,0 +1,39 @@
+{
+	"id": "c021cf2d-967d-4bf2-b6e5-a70ffe5389da",
+	"name": "bridge-env-vars",
+	"values": [
+		{
+			"key": "username",
+			"value": "user@email.com",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "password",
+			"value": "password",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "signer_handle",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "wallet_handle",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "apikey",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2023-09-19T19:41:57.465Z",
+	"_postman_exported_using": "Postman/10.18.2"
+}
