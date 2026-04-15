@@ -30,6 +30,7 @@ let action = {
         "type": "SEND", // type of the transfer
         "sourceChannel": "APP", //where the transfer was initiated
         "transactionPurpose": "TRANSFER",
+        "idQr":"CO.COM.ACH.TRXID6A1AB61E0E8ADAB4BB9", // optional
         "numberOfTransactions": "1",
         "deviceFingerPrint": { // mobile device data
             "hash": "26fff5af6441f8e15a71e8d62c361714484b1b308c99e8eb68ca85e2a7e0dc58",

@@ -39,6 +39,7 @@ STATUS: PENDING
             "flowId":"NBz0r0XAGlya1oyKg",
             "status":"PENDING",
             "tx_ref":"NBz0r0XAGlya1oyKg",
+            "idQr":"CO.COM.ACH.TRXID6A1AB61E0E8ADAB4BB9",
             "created":"2022-03-16T18:03:29-05:00",
             "updated":"2022-03-16T18:03:32-05:00",
             "invoiceId":"6676532982",
